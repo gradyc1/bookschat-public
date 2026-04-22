@@ -1,0 +1,616 @@
+/* ═══════════════════════════════════════════════════════════════
+   THE READING ROOM — open-book-on-a-desk interface
+   ═══════════════════════════════════════════════════════════════
+   Palette
+     Leather  : #3a1520  #2a1018  #1e0a10
+     Parchment: #f4ead5  #ede0c8  #fdf8ef
+     Ink      : #2c1a0e  #4a3728
+     Burgundy : #6b2737  #8a3a4d
+     Forest   : #2d4a3e
+     Brass    : #b8860b  #d4a843  #8a6508
+   Fonts
+     Display  : Cormorant Garamond 700
+     Body     : Lora 400 / 400i / 600
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --parchment:    #f4ead5;
+  --parchment-dk: #ede0c8;
+  --page-white:   #fdf8ef;
+  --ink:          #2c1a0e;
+  --ink-soft:     #4a3728;
+  --ink-faint:    #8a7a64;
+  --burgundy:     #6b2737;
+  --burgundy-lt:  #8a3a4d;
+  --forest:       #2d4a3e;
+  --brass:        #b8860b;
+  --brass-lt:     #d4a843;
+  --brass-dk:     #8a6508;
+  --leather:      #2a1018;
+  --leather-lt:   #3a1520;
+  --leather-dk:   #1e0a10;
+  --desk:         #1a0f08;
+  --error:        #8b2020;
+
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ═══════════════════════════════════════
+   DESK — dark wood surface behind the book
+   ═══════════════════════════════════════ */
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    /* Fine wood grain */
+    repeating-linear-gradient(
+      88deg,
+      transparent, transparent 2px,
+      rgba(60, 30, 10, 0.04) 2px, rgba(60, 30, 10, 0.04) 3px
+    ),
+    /* Medium grain */
+    repeating-linear-gradient(
+      90deg,
+      transparent, transparent 18px,
+      rgba(80, 40, 15, 0.06) 18px, rgba(80, 40, 15, 0.06) 20px
+    ),
+    /* Warm desk base */
+    radial-gradient(ellipse 140% 100% at 50% 40%, #261a10, var(--desk));
+}
+
+/* ── Candlelight vignette ── */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  background: radial-gradient(
+    ellipse 65% 60% at 50% 48%,
+    transparent 40%,
+    rgba(10, 5, 2, 0.6) 100%
+  );
+}
+
+/* ── Desk centering wrapper ── */
+.desk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+
+/* ═══════════════════════════════════════
+   BOOK — leather-bound open hardcover
+   ═══════════════════════════════════════ */
+.book {
+  position: relative;
+  display: grid;
+  grid-template-columns: 275px 8px 1fr;
+  width: 100%;
+  max-width: 1080px;
+  height: calc(100vh - 48px);
+  max-height: 940px;
+
+  /* Leather cover texture */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 80% 60% at 48% 30%, rgba(80, 30, 40, 0.15), transparent),
+    linear-gradient(170deg, var(--leather-lt) 0%, var(--leather) 45%, var(--leather-dk) 100%);
+  padding: 11px;
+  border-radius: 5px;
+
+  /* Warm ambient shadow — book resting on desk */
+  box-shadow:
+    0 4px 20px rgba(10, 5, 2, 0.5),
+    0 12px 50px rgba(10, 5, 2, 0.35),
+    0 0 0 1px rgba(90, 40, 25, 0.3);
+}
+
+/* ═══════════════════════════════════════
+   PAGES — cream parchment surfaces
+   ═══════════════════════════════════════ */
+.page {
+  position: relative;
+  overflow: hidden;
+  background:
+    /* Paper grain */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(175deg, var(--page-white) 0%, var(--parchment) 100%);
+}
+
+/* Left page: rounded outer corners, sharp at spine */
+.page-left {
+  border-radius: 3px 0 0 3px;
+  box-shadow:
+    /* Gutter shadow on spine (right) side */
+    inset -18px 0 22px -16px rgba(30, 15, 5, 0.35),
+    /* Page stack — outer (left) edge */
+    -1px 1px 0 0 #e8dcc4,
+    -2px 2px 0 0 #e4d8be,
+    -3px 3px 0 0 #e0d4b8,
+    -4px 4px 0 0 #dcd0b2,
+    -5px 5px 1px 0 rgba(30, 15, 5, 0.2);
+}
+
+/* Right page: rounded outer corners, sharp at spine */
+.page-right {
+  border-radius: 0 3px 3px 0;
+  box-shadow:
+    /* Gutter shadow on spine (left) side */
+    inset 18px 0 22px -16px rgba(30, 15, 5, 0.35),
+    /* Page stack — outer (right) edge */
+    1px 1px 0 0 #e8dcc4,
+    2px 2px 0 0 #e4d8be,
+    3px 3px 0 0 #e0d4b8,
+    4px 4px 0 0 #dcd0b2,
+    5px 5px 1px 0 rgba(30, 15, 5, 0.2);
+}
+
+/* Page curl — soft light on outer edges */
+.page-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 30px;
+  background: linear-gradient(to right, rgba(255, 252, 245, 0.45), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.page-right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 30px;
+  background: linear-gradient(to left, rgba(255, 252, 245, 0.45), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ═══════════════════════════════════════
+   SPINE — center gutter / binding crease
+   ═══════════════════════════════════════ */
+.spine {
+  position: relative;
+  background:
+    /* Dark valley between pages */
+    linear-gradient(to right,
+      rgba(20, 10, 5, 0.4),
+      rgba(20, 10, 5, 0.25) 35%,
+      rgba(40, 20, 10, 0.12) 50%,
+      rgba(20, 10, 5, 0.25) 65%,
+      rgba(20, 10, 5, 0.4)
+    );
+}
+
+/* Crease line */
+.spine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.25);
+  transform: translateX(-50%);
+}
+
+/* ═══════════════════════════════════════
+   LEFT PAGE — Table of Contents
+   ═══════════════════════════════════════ */
+.page-left .page-content {
+  height: 100%;
+  overflow-y: auto;
+  /* Real book margins: wider outer, narrower inner */
+  padding: 2rem 1.25rem 1.5rem 2rem;
+}
+
+.page-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, var(--burgundy), rgba(107, 39, 55, 0.2));
+  margin-bottom: 1.25rem;
+}
+
+.page-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.page-subtitle {
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  margin-top: 0.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-section {
+  margin-bottom: 1.3rem;
+}
+
+.sidebar-section h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.numeral {
+  color: var(--burgundy);
+  margin-right: 0.15em;
+}
+
+.prompts {
+  list-style: none;
+}
+
+.prompts li {
+  padding: 0.3rem 0 0.3rem 1rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.prompts li:hover {
+  border-left-color: var(--brass);
+  color: var(--burgundy);
+}
+
+.end-ornament {
+  text-align: center;
+  color: var(--ink-faint);
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+  letter-spacing: 0.3em;
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════
+   RIGHT PAGE — Chat / The Conversation
+   ═══════════════════════════════════════ */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /* Real book margins: wider outer, narrower inner */
+  padding: 1.75rem 2rem 1.25rem 1.25rem;
+}
+
+/* ── Chapter heading ── */
+.chapter-ornament {
+  text-align: center;
+  font-size: 1.4rem;
+  color: var(--burgundy);
+  opacity: 0.6;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.chapter-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--ink);
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.sub {
+  text-align: center;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+  margin-top: 0.15rem;
+}
+
+.header-rule {
+  width: 50%;
+  height: 1px;
+  margin: 0.8rem auto 0;
+  background: linear-gradient(to right, transparent, rgba(107, 39, 55, 0.35), transparent);
+}
+
+.header {
+  flex-shrink: 0;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Thread — messages on the page ── */
+.thread {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0.5rem 0;
+  background: transparent;
+  border: none;
+}
+
+/* ── Messages as text on parchment ── */
+.msg {
+  max-width: 100%;
+  padding: 0 0.25rem;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.93rem;
+  animation: writeIn 0.45s ease;
+}
+
+@keyframes writeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Ornamental divider between messages */
+.msg::after {
+  content: "❧";
+  display: block;
+  text-align: center;
+  margin-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+  opacity: 0.4;
+}
+
+.msg:last-child::after {
+  display: none;
+}
+
+/* ── User messages — handwritten margin notes ── */
+.msg.user {
+  align-self: stretch;
+  font-style: italic;
+  color: var(--burgundy);
+  padding-left: 1rem;
+  border-left: 2px solid var(--burgundy);
+}
+
+/* ── Assistant messages — printed book prose ── */
+.msg.assistant {
+  align-self: stretch;
+  color: var(--ink-soft);
+}
+
+/* Drop cap on assistant responses */
+.msg.assistant::first-letter {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.6em;
+  float: left;
+  line-height: 0.78;
+  margin-right: 0.06em;
+  padding-top: 0.04em;
+  color: var(--burgundy);
+  font-weight: 700;
+}
+
+/* ── Error messages ── */
+.msg.error {
+  align-self: stretch;
+  color: var(--error);
+  font-style: normal;
+  border-left: 2px solid var(--error);
+  padding-left: 1rem;
+}
+
+.msg.error::first-letter {
+  float: none;
+  font-size: inherit;
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* ── Composer — writing line at the bottom of the page ── */
+.composer {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.5rem;
+  align-items: end;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(107, 39, 55, 0.15);
+}
+
+.quill {
+  align-self: end;
+  padding-bottom: 0.55rem;
+  font-size: 1.05rem;
+  color: var(--brass);
+  opacity: 0.7;
+}
+
+textarea {
+  width: 100%;
+  resize: none;
+  min-height: 2.6rem;
+  max-height: 8rem;
+  border: none;
+  border-bottom: 1px solid rgba(107, 39, 55, 0.3);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0.4rem 0.15rem;
+  font: inherit;
+  font-size: 0.93rem;
+  font-style: italic;
+  line-height: 1.6;
+  transition: border-color 0.25s ease;
+}
+
+textarea::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+textarea:focus {
+  outline: none;
+  border-bottom-color: var(--brass);
+}
+
+/* Send button — brass bookmark */
+button {
+  align-self: end;
+  border: none;
+  border-radius: 3px;
+  padding: 0.55rem 1rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--parchment);
+  background: linear-gradient(180deg, var(--brass), var(--brass-dk));
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Scrollbar — thin and warm ── */
+.thread::-webkit-scrollbar,
+.page-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.thread::-webkit-scrollbar-track,
+.page-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thread::-webkit-scrollbar-thumb,
+.page-content::-webkit-scrollbar-thumb {
+  background: rgba(107, 39, 55, 0.2);
+  border-radius: 3px;
+}
+
+.thread::-webkit-scrollbar-thumb:hover,
+.page-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 39, 55, 0.35);
+}
+
+.thread,
+.page-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(107, 39, 55, 0.2) transparent;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — single page on narrow screens
+   ═══════════════════════════════════════ */
+@media (max-width: 760px) {
+  .desk {
+    padding: 12px 6px;
+  }
+
+  .book {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: calc(100vh - 24px);
+    max-height: none;
+    padding: 8px;
+    border-radius: 4px;
+  }
+
+  .page-left {
+    border-radius: 3px 3px 0 0;
+    max-height: 35vh;
+    box-shadow:
+      inset 0 -10px 16px -12px rgba(30, 15, 5, 0.25),
+      0 -1px 0 0 #e8dcc4,
+      0 -2px 0 0 #e4d8be;
+  }
+
+  .page-left::before { display: none; }
+
+  .page-left .page-content {
+    padding: 1.25rem 1rem;
+  }
+
+  .spine {
+    height: 6px;
+    background: linear-gradient(to bottom,
+      rgba(20, 10, 5, 0.35),
+      rgba(40, 20, 10, 0.1) 50%,
+      rgba(20, 10, 5, 0.35)
+    );
+  }
+
+  .spine::after {
+    left: 0;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+
+  .page-right {
+    border-radius: 0 0 3px 3px;
+    box-shadow:
+      inset 0 10px 16px -12px rgba(30, 15, 5, 0.25),
+      0 1px 0 0 #e8dcc4,
+      0 2px 0 0 #e4d8be;
+  }
+
+  .page-right::after { display: none; }
+
+  .app {
+    padding: 1.25rem 1rem;
+  }
+
+  .chapter-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .page-left {
+    max-height: 28vh;
+  }
+
+  .chapter-ornament { display: none; }
+  .chapter-title { font-size: 1.3rem; }
+
+  .app {
+    padding: 1rem 0.75rem;
+  }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Reading Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="desk">
+      <div class="book">
+
+        <!-- ── Left page: Table of Contents ── -->
+        <div class="page page-left">
+          <div class="page-content">
+            <div class="page-rule"></div>
+            <h2 class="page-title">Table of Contents</h2>
+            <p class="page-subtitle">A guide to your reading companion</p>
+
+            <section class="sidebar-section">
+              <h3><span class="numeral">I.</span> Recommendations</h3>
+              <ul class="prompts">
+                <li data-prompt="Recommend a fantasy book under 400 pages">Recommend a fantasy book under 400 pages</li>
+                <li data-prompt="Suggest a mystery with a female detective">Suggest a mystery with a female detective</li>
+                <li data-prompt="What's your highest-rated sci-fi?">What's your highest-rated sci-fi?</li>
+              </ul>
+            </section>
+
+            <section class="sidebar-section">
+              <h3><span class="numeral">II.</span> Your Reading List</h3>
+              <ul class="prompts">
+                <li data-prompt="Add Dune to my reading list">Add Dune to my reading list</li>
+                <li data-prompt="I want to read The Hobbit">I want to read The Hobbit</li>
+              </ul>
+            </section>
+
+            <section class="sidebar-section">
+              <h3><span class="numeral">III.</span> The Catalogue</h3>
+              <ul class="prompts">
+                <li data-prompt="What's on my reading list?">What's on my reading list?</li>
+                <li data-prompt="Show me my books">Show me my books</li>
+              </ul>
+            </section>
+
+            <section class="sidebar-section">
+              <h3><span class="numeral">IV.</span> Finished Reading</h3>
+              <ul class="prompts">
+                <li data-prompt="I finished Dune, give it 4 stars">I finished Dune, give it 4 stars</li>
+                <li data-prompt="Mark The Hobbit as read with 5 stars">Mark The Hobbit as read with 5 stars</li>
+              </ul>
+            </section>
+
+            <div class="end-ornament" aria-hidden="true">&#8258;</div>
+          </div>
+        </div>
+
+        <!-- ── Spine / Gutter ── -->
+        <div class="spine" aria-hidden="true"></div>
+
+        <!-- ── Right page: The Conversation ── -->
+        <div class="page page-right">
+          <div class="app">
+            <header class="header">
+              <div class="chapter-ornament" aria-hidden="true">&#10086;</div>
+              <h1 class="chapter-title">The Reading Room</h1>
+              <p class="sub">A quiet corner where books find you</p>
+              <div class="header-rule" aria-hidden="true"></div>
+            </header>
+            <main id="thread" class="thread" aria-live="polite"></main>
+            <form id="composer" class="composer" autocomplete="off">
+              <span class="quill" aria-hidden="true">&#9998;</span>
+              <textarea id="input" rows="2" placeholder="What are you in the mood to read?" required></textarea>
+              <button type="submit" id="send">Send</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
